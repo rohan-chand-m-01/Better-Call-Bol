@@ -47,4 +47,32 @@ Build it in the workflow editor with Start → API health → API auth check →
 - Check both paths in [DEMO.md](../DEMO.md). If a role cannot connect, close the attempt and enter that role's report using manual controls. The projector shows the actual source. Preserve the backend's captured facts and re-read the customer's offer in the resumed session.
 - A backend outage can leave a handoff pending. Verify the receipt first, then retry an identical command once. Only an acknowledged queue event justifies saying a review was queued.
 
-The three Graph Agents and the tool preflight Workflow were validated in the authorised dashboard. Both customer paths passed live browser WebRTC tests with synthetic spoken input and guided facts. The Workflow remains a validated draft. Hindi, human microphone quality and full edge-case voice coverage remain unverified. The local schema generation and stubbed HTTP paths are covered by tests.
+The three Graph Agents and the tool preflight Workflow were validated in the authorised dashboard. Both customer paths passed live browser WebRTC tests with synthetic spoken input and guided facts. Kitchen and Rider reports were also verified in separate live sessions. The Workflow remains a validated draft. Hindi, human microphone quality and full edge-case voice coverage remain unverified. The local schema generation and stubbed HTTP paths are covered by tests.
+
+## Repeat the live browser rehearsal
+
+This opt-in test starts real Bolna browser sessions and may consume account credits. It resets the active local demo and supplies guided customer and partner facts. It injects synthetic speech through the browser microphone and checks voice-sourced decisions and simulated postings.
+
+With Node 22, Chrome, the installed frontend dependencies, a running presenter and tool-only tunnel, and the private .env configured, run these commands from the repository root on Windows.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate_voice_phrases.ps1
+node scripts/rehearse_voice.mjs keep --live
+node scripts/rehearse_voice.mjs delay --live
+```
+
+Screenshots and generated audio stay in the ignored .local directory. The test does not replace a human microphone or multilingual quality rehearsal. If it fails, check the live voice state and tool logs before retrying. The test uses bounded retries for missed spoken prompts.
+
+## Refresh an expired tunnel
+
+Cloudflare quick tunnels have no uptime guarantee. An expired tunnel can leave a browser call connected while its tool requests fail. Use a stable named HTTPS tunnel for a longer event when available.
+
+For a replacement quick tunnel, forward only the tool application on port 8001. Update `PUBLIC_TOOL_BASE_URL` in the private `.env` and set `BOLNA_WORKFLOW_ID` to the existing preflight workflow ID. Then preview the existing agent and draft bindings.
+
+```sh
+python -m scripts.refresh_bolna_tunnel
+```
+
+To update those three existing agents and the workflow draft, run `python -m scripts.refresh_bolna_tunnel --apply`. This writes private backups under `.local`, verifies the tool-only boundary and validates the draft. It does not publish a workflow version. If an update fails partway through, inspect the private backup and rerun the preview before retrying. Restart the local presenter and tool applications after changing `.env`.
+
+Bolna's full agent update can clear dashboard editor composition metadata. The helper warns when this occurs and checks the Graph Agent configuration. The original metadata remains in the private backup. Recheck the visual editor if you plan to edit prompt blocks there.

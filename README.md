@@ -20,6 +20,8 @@ Open the [presenter app](http://127.0.0.1:8000/) or the [read-only projector](ht
 | Keep the biryani | Choose **Send without starter** on Offer 1. The receipt shows one simulated ₹180 refund, ₹300 retained and a 12:56 PM estimate. |
 | Audience delay | After Offer 1, click **Add 10 min**. Choose **Send without starter** on the old offer. The board shows Offer 1 superseded, the new 1:07 PM estimate and zero refund postings. Choose **Cancel full order** on Offer 2 for one simulated ₹480 refund. |
 
+For the hackathon application description, see [the submission write-up](SUBMISSION.md).
+
 The presenter and projector can be open together. The projector refreshes approximately every second. [The two-minute script and rehearsal sheet](DEMO.md) cover the guided and three-role versions.
 
 ### Separate development servers
